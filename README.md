@@ -99,7 +99,7 @@ Columns:
 * is_active
 
 
-# 📸 Screenshots
+# 📸 Preview
 <img width="1346" height="567" alt="home" src="https://github.com/user-attachments/assets/76a95f33-5a5c-4cb8-ba11-3a7749cb3105" />
 <img width="714" height="537" alt="home2" src="https://github.com/user-attachments/assets/0c70fa30-c6a6-4163-ba5b-8ea79468ed24" />
 <img width="1345" height="565" alt="dashboard" src="https://github.com/user-attachments/assets/53626f8e-0fc7-41ad-bd07-d210013f6cdf" />
