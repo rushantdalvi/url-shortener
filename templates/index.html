@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}
+Home | Flask URL Shortener
+{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-lg border-0">
+            <div class="card-body p-5">
+                <h2 class="text-center mb-3">
+                    URL Shortener
+                </h2>
+                <p class="text-center text-muted mb-4">
+                    Convert long URLs into short, shareable links with QR codes.
+                </p>
+                <form action="{{ url_for('shorten') }}" method="POST">
+
+                    <!-- Original URL -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">
+                            Original URL
+                        </label>
+                        <input type="text" class="form-control form-control-lg" name="url"
+                            placeholder="https://example.com" required>
+
+                    </div>
+
+                    <!-- Custom Alias -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">
+                            Custom Alias (Optional)
+                        </label>
+                        <input type="text" class="form-control" name="alias" placeholder="mywebsite">
+                        <div class="form-text">
+                            Leave empty to generate a random short code.
+                        </div>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-scissors"></i>
+                            Generate Short URL
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Result Section -->
+{% if short_url %}
+<div class="row justify-content-center mt-5">
+    <div class="col-lg-8">
+        <div class="card shadow border-success">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-check-circle-fill"></i>
+                    URL Created Successfully
+                </h5>
+            </div>
+            <div class="card-body">
+
+                <!-- Original URL -->
+                <p class="fw-bold mb-1">
+                    Original URL
+                </p>
+                <div class="input-group mb-4">
+                    <input type="text" class="form-control" value="{{ original_url }}" readonly>
+                </div>
+
+                <!-- Short URL -->
+                <p class="fw-bold mb-1">
+                    Short URL
+                </p>
+                <div class="input-group">
+                    <input id="shortURL" type="text" class="form-control" value="{{ short_url }}" readonly>
+                    <button class="btn btn-outline-primary" onclick="copyURL()">
+                        <i class="bi bi-clipboard"></i>
+                        Copy
+                    </button>
+                </div>
+
+                <!-- QR Code -->
+                {% if qr_code %}
+                <div class="text-center mt-4">
+                    <h5>
+                        QR Code
+                    </h5>
+                    <img src="{{ url_for('static', filename=qr_code.replace('static/', '')) }}"
+                        class="img-fluid border rounded p-2" style="max-width:250px;">
+                    <div class="mt-3">
+                        <a href="{{ url_for('static', filename=qr_code.replace('static/', '')) }}" download
+                            class="btn btn-success">
+                            <i class="bi bi-download"></i>
+                            Download QR Code
+                        </a>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script>
+    function copyURL() {
+        let copyText = document.getElementById("shortURL");
+        copyText.select();
+        copyText.setSelectionRange(0, 99999);
+        navigator.clipboard.writeText(copyText.value);
+        alert("Short URL copied!");
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}
+Statistics | Flask URL Shortener
+{% endblock %}
+{% block content %}
+<div class="container">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>
+                <i class="bi bi-bar-chart-fill"></i>
+                URL Statistics
+            </h2>
+            <p class="text-muted mb-0">
+                View analytics for your shortened URL.
+            </p>
+        </div>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+
+            <i class="bi bi-arrow-left"></i>
+            Dashboard
+        </a>
+    </div>
+    <!-- Statistics Card -->
+    <div class="card shadow">
+        <div class="card-body">
+
+            <!-- Original URL -->
+            <div class="mb-4">
+                <label class="fw-bold mb-2">
+                    Original URL
+                </label>
+                <input class="form-control" value="{{ url.original_url }}" readonly>
+            </div>
+
+            <!-- Short URL -->
+            <div class="mb-4">
+                <label class="fw-bold mb-2">
+                    Short URL
+                </label>
+                <div class="input-group">
+                    <input id="shortURL" class="form-control" value="{{ short_url }}" readonly>
+                    <button class="btn btn-outline-primary" onclick="copyURL()">
+                        <i class="bi bi-clipboard"></i>
+                        Copy
+                    </button>
+                </div>
+            </div>
+
+            <!-- Analytics -->
+            <div class="row g-4">
+
+                <!-- Clicks -->
+                <div class="col-md-4">
+                    <div class="card border-primary h-100">
+                        <div class="card-body text-center">
+                            <h6 class="text-muted">
+                                Total Clicks
+                            </h6>
+                            <h1 class="text-primary fw-bold">
+                                {{ url.clicks }}
+                            </h1>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Created -->
+                <div class="col-md-4">
+                    <div class="card border-success h-100">
+                        <div class="card-body text-center">
+                            <h6 class="text-muted">
+                                Created
+                            </h6>
+                            {% if url.created_at %}
+                            <h5>
+                                {{ url.created_at.strftime('%d %b %Y') }}
+                            </h5>
+                            <small class="text-muted">
+                                {{ url.created_at.strftime('%I:%M:%S %p') }}
+                            </small>
+                            {% else %}
+                            <span class="text-muted">
+                                N/A
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Last Visited -->
+                <div class="col-md-4">
+                    <div class="card border-warning h-100">
+                        <div class="card-body text-center">
+                            <h6 class="text-muted">
+                                Last Visited
+                            </h6>
+                            {% if url.last_clicked %}
+                            <h5>
+                                {{ url.last_clicked.strftime('%d %b %Y') }}
+                            </h5>
+                            <small class="text-muted">
+                                {{ url.last_clicked.strftime('%I:%M:%S %p') }}
+                            </small>
+                            {% else %}
+                            <span class="text-muted">
+                                Never Visited
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QR Code -->
+            {% if url.qr_path %}
+            <div class="text-center mt-5">
+                <h4>QR Code</h4>
+                <img src="{{ url_for('static', filename=url.qr_path.replace('static/', '')) }}"
+                    class="img-fluid border rounded p-2" style="max-width:250px;">
+                <div class="mt-3">
+                    <a href="{{ url_for('static', filename=url.qr_path.replace('static/', '')) }}" download
+                        class="btn btn-success">
+                        <i class="bi bi-download"></i>
+                        Download QR Code
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Actions -->
+            <div class="text-center mt-5">
+                <a href="{{ short_url }}" target="_blank" class="btn btn-primary">
+                    <i class="bi bi-box-arrow-up-right"></i>
+                    Visit URL
+                </a>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                    Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+    function copyURL() {
+        const input = document.getElementById("shortURL");
+        navigator.clipboard.writeText(input.value);
+        const btn = event.target.closest("button");
+        const original = btn.innerHTML;
+        btn.innerHTML = '<i class="bi bi-check-lg"></i> Copied';
+        setTimeout(() => {
+            btn.innerHTML = original;
+        }, 1500);
+    }
+</script>
+{% endblock %}
